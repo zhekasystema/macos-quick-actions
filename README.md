@@ -26,7 +26,7 @@
 | **Watermark Photo** | Уменьшает до 1080 px, ставит водяной знак в правый нижний угол (30 % ширины, прозрачность 40 %) и сжимает в WebP 88 с чёткими шрифтами (`-sharp_yuv`) | `имя.webp` | `magick`, `cwebp`, файл `~/Documents/watermark.png` |
 | **Compress Video** | H.264 (crf 28, preset fast) + AAC 128 кбит/с | `имя.mov_compressed.mp4` | `ffmpeg` |
 | **PDF to Text** | Распознаёт все страницы PDF (до 100) на русском и английском и собирает в один файл | `имя_FULL_ocr.txt` | `magick`, `tesseract` с языком `rus` |
-| **Audio to Text** | Расшифровывает аудио через Whisper (модель `tiny`, русский) | `имя.txt` | `whisper` |
+| **Audio to Text** | Расшифровывает аудио через Whisper на русском: быстро и точно через [`reels2text`](https://github.com/zhekasystema/reels2text) (`mlx-whisper` + `turbo`, если установлен), иначе обычный `whisper` (`tiny`) | `имя.txt` | `whisper`; для быстрого режима — папка `~/reels2text` ([инструкция](https://github.com/zhekasystema/reels2text)) |
 
 ### Установка
 
@@ -40,7 +40,7 @@
 
 ### Настройка
 
-Откройте `.workflow` в Automator и поменяйте значения в начале скрипта: максимальный размер (`750`, `maxDimension`), качество WebP, размер и прозрачность водяного знака, модель Whisper (`tiny`, `base`, `small`, `medium`, `large`). Тексты скриптов для чтения лежат в [`scripts/`](scripts).
+Откройте `.workflow` в Automator и поменяйте значения в начале скрипта: максимальный размер (`750`, `maxDimension`), качество WebP, размер и прозрачность водяного знака, модель Whisper (`tiny`, `base`, `small`, `medium`, `large`), папку `reels2text` с быстрой моделью. Тексты скриптов для чтения лежат в [`scripts/`](scripts).
 
 ### Важно
 
@@ -65,7 +65,7 @@ Five Automator workflows for Finder's Quick Actions menu (right-click → Quick 
 | **Watermark Photo** | Downscales to 1080 px, adds a watermark in the bottom-right corner (30% width, 40% opacity), WebP 88 with `-sharp_yuv` | `name.webp` | `magick`, `cwebp`, `~/Documents/watermark.png` |
 | **Compress Video** | H.264 (crf 28, preset fast) + AAC 128 kbps | `name.mov_compressed.mp4` | `ffmpeg` |
 | **PDF to Text** | OCR of all PDF pages (up to 100), Russian + English, into one file | `name_FULL_ocr.txt` | `magick`, `tesseract` with `rus` |
-| **Audio to Text** | Whisper transcription (`tiny` model, Russian) | `name.txt` | `whisper` |
+| **Audio to Text** | Whisper transcription, Russian: fast and accurate via [`reels2text`](https://github.com/zhekasystema/reels2text) (`mlx-whisper` + `turbo`, if installed), otherwise plain `whisper` (`tiny`) | `name.txt` | `whisper`; for the fast mode, a `~/reels2text` folder ([setup](https://github.com/zhekasystema/reels2text)) |
 
 ### Installation
 
@@ -74,7 +74,7 @@ Five Automator workflows for Finder's Quick Actions menu (right-click → Quick 
 3. For Watermark Photo, put your transparent PNG at `~/Documents/watermark.png`.
 4. Right-click a file in Finder → Quick Actions. Enable the action in System Settings if it does not appear.
 
-Tool paths assume Homebrew on Apple Silicon (`/opt/homebrew/bin`); on Intel Macs change them to `/usr/local/bin`. Settings (sizes, quality, watermark, Whisper model and language) are at the top of each script; readable copies are in [`scripts/`](scripts). Notifications are in Russian.
+Tool paths assume Homebrew on Apple Silicon (`/opt/homebrew/bin`); on Intel Macs change them to `/usr/local/bin`. Settings (sizes, quality, watermark, Whisper model, language and the `reels2text` folder) are at the top of each script; readable copies are in [`scripts/`](scripts). Notifications are in Russian.
 
 ### License
 

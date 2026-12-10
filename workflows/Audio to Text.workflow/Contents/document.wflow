@@ -52,13 +52,20 @@
 				<dict>
 					<key>source</key>
 					<string>on run {input, parameters}
-	-- здесь указываем модель: tiny, base, small, medium, large-v2
-	set whisperModel to "tiny"
-	
+	-- Настройки / Settings
+	-- Папка reels2text с быстрой моделью (mlx-whisper + turbo). Если её нет, используется обычный whisper.
+	set mlxDir to (POSIX path of (path to home folder)) &amp; "reels2text"
+	set whisperModel to "tiny" -- запасной вариант: tiny, base, small, medium
+	set spokenLang to "ru"
+
+	set mlxBin to mlxDir &amp; "/.venv-mlx/bin/mlx_whisper"
+	set mlxModel to mlxDir &amp; "/models/turbo"
+	set useMlx to (do shell script "[ -x " &amp; quoted form of mlxBin &amp; " ] &amp;&amp; [ -f " &amp; quoted form of (mlxModel &amp; "/weights.safetensors") &amp; " ] &amp;&amp; echo yes || echo no")
+
 	repeat with inputFile in input
 		set posixPath to POSIX path of inputFile
 		set outputDir to do shell script "dirname " &amp; quoted form of posixPath
-		
+
 		-- имя файла без расширения
 		set fileNameWithExt to do shell script "basename " &amp; quoted form of posixPath
 		if fileNameWithExt contains "." then
@@ -68,13 +75,18 @@
 		else
 			set fileName to fileNameWithExt
 		end if
-		
+
 		-- уведомление до обработки
 		display notification "⌛ Обработка " &amp; fileName &amp; "..." with title "Audio to Text"
-		
-		-- запуск Whisper только для .txt
-		do shell script "PATH=/opt/homebrew/bin:$PATH /opt/homebrew/bin/whisper " &amp; quoted form of posixPath &amp; " --model " &amp; whisperModel &amp; " --language Russian --output_dir " &amp; quoted form of outputDir &amp; " --output_format txt"
-		
+
+		if useMlx is "yes" then
+			-- быстрый вариант: mlx-whisper + large-v3-turbo
+			do shell script "PATH=/opt/homebrew/bin:$PATH " &amp; quoted form of mlxBin &amp; " " &amp; quoted form of posixPath &amp; " --model " &amp; quoted form of mlxModel &amp; " --language " &amp; spokenLang &amp; " --output-format txt --output-dir " &amp; quoted form of outputDir
+		else
+			-- запасной вариант: обычный whisper
+			do shell script "PATH=/opt/homebrew/bin:$PATH /opt/homebrew/bin/whisper " &amp; quoted form of posixPath &amp; " --model " &amp; whisperModel &amp; " --language " &amp; spokenLang &amp; " --output_dir " &amp; quoted form of outputDir &amp; " --output_format txt"
+		end if
+
 		-- уведомление после завершения
 		display notification "✅ " &amp; fileName &amp; ".txt готов" with title "Audio to Text"
 	end repeat
