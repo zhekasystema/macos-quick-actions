@@ -51,7 +51,7 @@
 
 ### Лицензия
 
-[MIT](LICENSE) © 2026 Evgeny Fed
+[MIT](LICENSE) © 2026 Евгений Федь
 
 ---
 
@@ -78,4 +78,4 @@ Tool paths assume Homebrew on Apple Silicon (`/opt/homebrew/bin`); on Intel Macs
 
 ### License
 
-[MIT](LICENSE) © 2026 Evgeny Fed
+[MIT](LICENSE) © 2026 Евгений Федь
